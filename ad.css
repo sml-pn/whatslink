@@ -18,10 +18,13 @@
   align-items: center;
   justify-content: center;
 
-  /* Altura mínima para comportar o banner */
   min-height: 90px;
   padding: 6px;
   box-sizing: border-box;
+
+  /* Garante que nada escape da barra */
+  overflow: hidden;
+  isolation: isolate;
 }
 
 /* Botão de fechar (canto superior direito) */
@@ -60,24 +63,73 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  /* Contém iframes e divs que a Adsterra injeta */
+  max-height: 90px;
+  position: relative;
 }
 
-/* Ajuste para iframes */
-.ad-bottom-content iframe {
+.ad-bottom-content iframe,
+.ad-bottom-content img,
+.ad-bottom-content div,
+.ad-bottom-content ins {
   border: none;
   max-width: 100%;
+  max-height: 90px !important;
+}
+
+/* ============================================================
+   BLINDAGEM CONTRA O ADSTERRA SOLTO
+   ------------------------------------------------------------
+   A Adsterra injeta iframes/divs flutuantes com position:fixed
+   no topo da página (popunder/interstitial) que cobrem a logo
+   e o conteúdo. Aqui forçamos que QUALQUER filho direto do body
+   que não seja os elementos conhecidos do site fique escondido.
+   ============================================================ */
+
+/* Esconde iframes soltos que a Adsterra coloca no body */
+body > iframe:not([id]):not([class]):not(.leaflet) {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Esconde divs de anúncios flutuantes injetados no topo */
+body > div[style*="position: fixed"]:not(.ad-bottom-bar):not(.toast):not(.modal-overlay) {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Esconde ins (adsense-like) que não estão na barra */
+body > ins {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Fallback para scripts que injetam divs com IDs conhecidos da Adsterra */
+#adsterra-top,
+#adsterra-popunder,
+[id^="asr"],
+[id^="adsterra"]:not(#adBottom),
+[class^="adsterra"]:not(.ad-bottom-bar) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 /* ================= VIGNETTE (MONETAG) ================= */
 
 /* O Vignette é um formato nativo que se posiciona automaticamente.
-   Normalmente não requer estilos personalizados.
-   Se necessário, podem ser adicionados ajustes, mas recomendamos
-   não interferir para não violar os termos da Monetag. */
+   Não interferimos para não violar os termos da Monetag. */
 
 /* ================= RESPONSIVIDADE ================= */
 
-/* Em telas menores, reduz a altura mínima da barra para não ocupar muito espaço */
 @media (max-width: 600px) {
   .ad-bottom-bar {
     min-height: 70px;
@@ -89,5 +141,10 @@
     font-size: 12px;
     top: 4px;
     right: 4px;
+  }
+  .ad-bottom-content,
+  .ad-bottom-content iframe,
+  .ad-bottom-content img {
+    max-height: 70px !important;
   }
 }
