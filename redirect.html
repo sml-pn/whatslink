@@ -47,7 +47,7 @@
   <!-- CSS dos anúncios (rodapé e vignette) -->
   <link rel="stylesheet" href="ad.css" />
 
-  <!-- Estilos principais (BLINDADOS) -->
+  <!-- Estilos principais (TUDO ROLA JUNTO) -->
   <style>
     :root { --theme:#25D366; --theme-rgb:37,211,102; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -108,7 +108,7 @@
     }
 
     /* =========================================
-       DESKTOP: MOCKUP CENTRALIZADO (FORÇADO)
+       DESKTOP: MOCKUP CENTRALIZADO (TUDO ROLA)
        ========================================= */
     @media (min-width: 600px) {
       .reception-body {
@@ -120,7 +120,7 @@
       .reception-page { 
         max-width: 400px !important;
         min-height: auto !important;
-        height: fit-content !important;
+        height: calc(100vh - 80px) !important; /* Altura fixa do mockup */
         max-height: calc(100vh - 80px) !important;
         border-radius: 32px !important;
         border: 1px solid rgba(255,255,255,0.1) !important;
@@ -128,12 +128,8 @@
           0 0 0 1px rgba(255,255,255,0.03),
           0 40px 80px rgba(0,0,0,0.8),
           0 10px 20px rgba(0,0,0,0.6) !important;
-        overflow: hidden !important;
-      }
-
-      .reception-content {
-        overflow-y: auto;
-        max-height: 100%;
+        overflow-y: auto !important; /* TUDO rola aqui */
+        overflow-x: hidden !important;
       }
     }
 
@@ -142,82 +138,81 @@
        ========================================= */
     
     /* Estilo base da scrollbar */
-    .reception-content::-webkit-scrollbar {
-      width: 8px;
+    .reception-page::-webkit-scrollbar {
+      width: 8px !important;
     }
 
-    .reception-content::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 10px;
+    .reception-page::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03) !important;
+      border-radius: 10px !important;
     }
 
-    .reception-content::-webkit-scrollbar-thumb {
-      border-radius: 10px;
+    .reception-page::-webkit-scrollbar-thumb {
+      border-radius: 10px !important;
       transition: all 0.3s ease;
     }
 
-    .reception-content::-webkit-scrollbar-thumb:hover {
+    .reception-page::-webkit-scrollbar-thumb:hover {
       filter: brightness(1.2);
     }
 
     /* TEMA VERDE */
-    .theme-verde .reception-content::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #25D366, #128C7E);
+    .theme-verde .reception-page::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #25D366, #128C7E) !important;
     }
 
     /* TEMA AZUL */
-    .theme-azul .reception-content::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #3b82f6, #2563eb);
+    .theme-azul .reception-page::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #3b82f6, #2563eb) !important;
     }
 
     /* TEMA ROXO */
-    .theme-roxo .reception-content::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #8b5cf6, #7c3aed);
+    .theme-roxo .reception-page::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #8b5cf6, #7c3aed) !important;
     }
 
     /* TEMA LARANJA */
-    .theme-laranja .reception-content::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #f97316, #ea580c);
+    .theme-laranja .reception-page::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #f97316, #ea580c) !important;
     }
 
     /* TEMA PRETO (Dourado) */
-    .theme-preto .reception-content::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #d4af37, #b8941f);
+    .theme-preto .reception-page::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #d4af37, #b8941f) !important;
     }
 
     /* TEMA CARDÁPIO */
-    .theme-cardapio .reception-content::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #ff8f00, #f57c00);
+    .theme-cardapio .reception-page::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ff8f00, #f57c00) !important;
     }
 
     /* Firefox */
-    .reception-content {
-      scrollbar-width: thin;
-      scrollbar-color: var(--theme) rgba(255, 255, 255, 0.03);
+    .reception-page {
+      scrollbar-width: thin !important;
     }
 
-    .theme-verde .reception-content {
-      scrollbar-color: #25D366 rgba(255, 255, 255, 0.03);
+    .theme-verde .reception-page {
+      scrollbar-color: #25D366 rgba(255, 255, 255, 0.03) !important;
     }
 
-    .theme-azul .reception-content {
-      scrollbar-color: #3b82f6 rgba(255, 255, 255, 0.03);
+    .theme-azul .reception-page {
+      scrollbar-color: #3b82f6 rgba(255, 255, 255, 0.03) !important;
     }
 
-    .theme-roxo .reception-content {
-      scrollbar-color: #8b5cf6 rgba(255, 255, 255, 0.03);
+    .theme-roxo .reception-page {
+      scrollbar-color: #8b5cf6 rgba(255, 255, 255, 0.03) !important;
     }
 
-    .theme-laranja .reception-content {
-      scrollbar-color: #f97316 rgba(255, 255, 255, 0.03);
+    .theme-laranja .reception-page {
+      scrollbar-color: #f97316 rgba(255, 255, 255, 0.03) !important;
     }
 
-    .theme-preto .reception-content {
-      scrollbar-color: #d4af37 rgba(255, 255, 255, 0.03);
+    .theme-preto .reception-page {
+      scrollbar-color: #d4af37 rgba(255, 255, 255, 0.03) !important;
     }
 
-    .theme-cardapio .reception-content {
-      scrollbar-color: #ff8f00 rgba(255, 255, 255, 0.03);
+    .theme-cardapio .reception-page {
+      scrollbar-color: #ff8f00 rgba(255, 255, 255, 0.03) !important;
     }
 
     /* Estilos internos mantidos intactos */
