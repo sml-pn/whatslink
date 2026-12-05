@@ -47,21 +47,24 @@
   <!-- CSS dos anúncios (rodapé e vignette) -->
   <link rel="stylesheet" href="ad.css" />
 
-  <!-- Estilos principais -->
+  <!-- Estilos principais (BLINDADOS) -->
   <style>
     :root { --theme:#25D366; --theme-rgb:37,211,102; }
     * { box-sizing:border-box; margin:0; padding:0; }
     
-    html { width:100%; height:100%; }
-    
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background: #08080a;
+      overflow-x: hidden;
+    }
+
     body {
-      width:100%;
-      min-height:100dvh;
-      background:#08080a;
-      overflow-x:hidden;
-      font-family:'Outfit',sans-serif;
-      color:#fff;
-      -webkit-font-smoothing:antialiased;
+      font-family: 'Outfit', sans-serif;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
     }
 
     .reception-body {
@@ -83,46 +86,138 @@
     }
 
     /* =========================================
-       MOBILE (TELA INTEIRA)
+       MOBILE: TELA INTEIRA (Padrão)
        ========================================= */
     .reception-page {
-      width: 100%; 
-      max-width: 100%; 
-      min-height: 100dvh; 
-      background: #111113; 
-      position: relative; 
-      display: flex; 
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
+      background: #111113;
+      position: relative;
+      display: flex;
       flex-direction: column;
-      opacity: 0; 
+      opacity: 0;
       transform: translateY(10px);
       transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1);
       will-change: opacity, transform;
     }
     
-    .reception-page.loaded { opacity: 1; transform: translateY(0); }
+    .reception-page.loaded { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
 
     /* =========================================
-       DESKTOP (MOCKUP CENTRALIZADO)
+       DESKTOP: MOCKUP CENTRALIZADO (FORÇADO)
        ========================================= */
     @media (min-width: 600px) {
       .reception-body {
-        justify-content: center;
         align-items: center;
-        padding: 40px 20px; /* Respiro nas bordas da tela */
+        justify-content: center;
+        padding: 40px 20px;
       }
 
       .reception-page { 
-        max-width: 420px; /* Largura ideal para simular um mockup de celular */
-        min-height: auto; 
-        height: max-content; 
-        border-radius: 32px; 
-        border: 1px solid rgba(255,255,255,.08);
+        max-width: 400px !important;
+        min-height: auto !important;
+        height: fit-content !important;
+        max-height: calc(100vh - 80px) !important;
+        border-radius: 32px !important;
+        border: 1px solid rgba(255,255,255,0.1) !important;
         box-shadow:
           0 0 0 1px rgba(255,255,255,0.03),
-          0 24px 48px rgba(0,0,0,0.6),
-          0 10px 20px rgba(0,0,0,0.4);
-        overflow: hidden; /* Garante que o banner respeite as bordas arredondadas do mockup */
+          0 40px 80px rgba(0,0,0,0.8),
+          0 10px 20px rgba(0,0,0,0.6) !important;
+        overflow: hidden !important;
       }
+
+      .reception-content {
+        overflow-y: auto;
+        max-height: 100%;
+      }
+    }
+
+    /* =========================================
+       SCROLLBAR PERSONALIZADA POR TEMA
+       ========================================= */
+    
+    /* Estilo base da scrollbar */
+    .reception-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .reception-content::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+    }
+
+    .reception-content::-webkit-scrollbar-thumb {
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .reception-content::-webkit-scrollbar-thumb:hover {
+      filter: brightness(1.2);
+    }
+
+    /* TEMA VERDE */
+    .theme-verde .reception-content::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #25D366, #128C7E);
+    }
+
+    /* TEMA AZUL */
+    .theme-azul .reception-content::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+    }
+
+    /* TEMA ROXO */
+    .theme-roxo .reception-content::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #8b5cf6, #7c3aed);
+    }
+
+    /* TEMA LARANJA */
+    .theme-laranja .reception-content::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #f97316, #ea580c);
+    }
+
+    /* TEMA PRETO (Dourado) */
+    .theme-preto .reception-content::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #d4af37, #b8941f);
+    }
+
+    /* TEMA CARDÁPIO */
+    .theme-cardapio .reception-content::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ff8f00, #f57c00);
+    }
+
+    /* Firefox */
+    .reception-content {
+      scrollbar-width: thin;
+      scrollbar-color: var(--theme) rgba(255, 255, 255, 0.03);
+    }
+
+    .theme-verde .reception-content {
+      scrollbar-color: #25D366 rgba(255, 255, 255, 0.03);
+    }
+
+    .theme-azul .reception-content {
+      scrollbar-color: #3b82f6 rgba(255, 255, 255, 0.03);
+    }
+
+    .theme-roxo .reception-content {
+      scrollbar-color: #8b5cf6 rgba(255, 255, 255, 0.03);
+    }
+
+    .theme-laranja .reception-content {
+      scrollbar-color: #f97316 rgba(255, 255, 255, 0.03);
+    }
+
+    .theme-preto .reception-content {
+      scrollbar-color: #d4af37 rgba(255, 255, 255, 0.03);
+    }
+
+    .theme-cardapio .reception-content {
+      scrollbar-color: #ff8f00 rgba(255, 255, 255, 0.03);
     }
 
     /* Estilos internos mantidos intactos */
@@ -304,9 +399,6 @@
   <script>
     'use strict';
 
-    // ============================================================
-    // CONFIGURAÇÕES GLOBAIS
-    // ============================================================
     const CONFIG = {
       API_URL: 'https://script.google.com/macros/s/AKfycbwdPWLdfJuzb_gr3vWqn6HAGc1vb-trUWzvIZlIOC6RMmvWRxB6qbNI15gPkWnyzxoSfQ/exec',
       TIMEOUT_MS: 10000,
@@ -321,9 +413,6 @@
     const $ = id => document.getElementById(id);
     const $$ = selector => [...document.querySelectorAll(selector)];
 
-    // ============================================================
-    // UTILITÁRIOS
-    // ============================================================
     function sanitizeString(value, maxLength = 500) {
       if (value === null || value === undefined) return '';
       return String(value).trim().slice(0, maxLength);
@@ -458,9 +547,6 @@
       container.style.opacity = '';
     }
 
-    // ============================================================
-    // RENDERIZAR HEADER (banner / logo / avatar)
-    // ============================================================
     function renderizarHeader(data, container) {
       const temBanner = sanitizeUrl(data.banner_url) !== '';
       const logoUrl = sanitizeUrl(data.logo_url);
@@ -495,9 +581,6 @@
       }
     }
 
-    // ============================================================
-    // CRIAR BOTÃO WHATSAPP PADRONIZADO
-    // ============================================================
     function criarBotaoWhatsapp(texto, url) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -511,9 +594,6 @@
       return btn;
     }
 
-    // ============================================================
-    // RENDERIZAR BOTÃO PRINCIPAL + EXTRAS
-    // ============================================================
     function renderizarWhatsApp(data) {
       if (isValidWhatsApp(data.whatsapp)) {
         const wa = formatarWhatsApp(data.whatsapp);
@@ -528,9 +608,6 @@
       renderizarWhatsappExtras(data);
     }
 
-    // ============================================================
-    // RENDERIZAR EXTRAS (2 A 10)
-    // ============================================================
     function renderizarWhatsappExtras(data) {
       const container = $('maisWhatsappBtns');
       if (!container) return;
@@ -563,9 +640,6 @@
       });
     }
 
-    // ============================================================
-    // RENDERIZAR REDES SOCIAIS
-    // ============================================================
     function renderizarRedesSociais(data) {
       let temSocial = false;
       if (data.instagram) {
@@ -592,9 +666,6 @@
       if (temSocial) $('socialLinks').classList.remove('hidden');
     }
 
-    // ============================================================
-    // RENDERIZAR LOCALIZAÇÃO
-    // ============================================================
     function renderizarLocalizacao(data, tema) {
       if (!data.localizacao) return;
       const locUrl = sanitizeUrl(data.localizacao) || data.localizacao.trim();
@@ -615,18 +686,12 @@
       }
     }
 
-    // ============================================================
-    // RENDERIZAR HORÁRIO
-    // ============================================================
     function renderizarHorario(data) {
       if (!data.horario) return;
       $('horarioBlock').classList.remove('hidden');
       $('horarioTexto').textContent = sanitizeString(data.horario, 300);
     }
 
-    // ============================================================
-    // ATUALIZAR META TAGS (OG / Twitter)
-    // ============================================================
     function atualizarMetaTags(data, slug) {
       const ogTitle = `${data.empresa || 'WhatsApp'} | WhatsApp`;
       const ogDescription = data.descricao || 'Entre em contato pelo WhatsApp.';
@@ -641,9 +706,6 @@
       $('twitterImage').setAttribute('content', ogImage);
     }
 
-    // ============================================================
-    // INICIALIZAÇÃO
-    // ============================================================
     async function init() {
       const container = $('container');
       container.style.opacity = '0';
